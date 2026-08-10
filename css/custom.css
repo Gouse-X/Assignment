@@ -1,0 +1,223 @@
+/* Custom styles beyond Tailwind - India Edition */
+
+/* Smooth transitions */
+* {
+    transition: all 0.2s ease-in-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Navigation link active state */
+.nav-link.active {
+    background-color: #eff6ff;
+    color: #2563eb;
+}
+
+.nav-link.active i {
+    color: #2563eb;
+}
+
+/* Toast animation */
+#toast {
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Stats card hover effect */
+.stats-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Transaction table row hover */
+#transactionTableBody tr {
+    transition: background-color 0.2s ease;
+}
+
+/* Status badge pulse animation */
+.status-pending .dot {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* Mobile sidebar overlay */
+.sidebar-overlay {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+}
+
+/* Custom input focus styles */
+input:focus, select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Button loading state */
+.btn-loading {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.btn-loading .spinner {
+    display: inline-block;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Chart container responsive */
+#chartCanvas {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 260px;
+    margin-top: 5px;
+}
+
+/* Glassmorphism effect for cards */
+.glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Indian Rupee symbol styling */
+.rupee-symbol {
+    font-family: 'Segoe UI', 'Arial', sans-serif;
+    font-weight: 700;
+}
+
+/* Responsive table container */
+@media (max-width: 640px) {
+    #transactionTableBody td {
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+    
+    #transactionTableBody .flex {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Loading skeleton animation */
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        #f0f0f0 25%,
+        #e0e0e0 50%,
+        #f0f0f0 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* Indian specific styling */
+.bank-name-india {
+    background: linear-gradient(to right, #ff9933 0%, #ff9933 33%, #ffffff 33%, #ffffff 66%, #138808 66%, #138808 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+}
+
+/* UPI badge */
+.upi-badge {
+    background: #00bfff;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* Currency symbol styling */
+.currency-symbol {
+    font-size: 0.8em;
+    font-weight: 700;
+}
+
+/* Print styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        background: white !important;
+    }
+    .bg-white {
+        background: white !important;
+        box-shadow: none !important;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    body.dark-mode {
+        background: #1a1a2e;
+    }
+}
+
+/* Indian festival themed quick actions */
+.holi-btn {
+    background: linear-gradient(135deg, #FF6B6B, #4ECDC4, #45B7D1);
+    color: white;
+}
+
+/* Responsive adjustments for Indian mobile users */
+@media (max-width: 480px) {
+    .balance-amount {
+        font-size: 1.5rem !important;
+    }
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+}
